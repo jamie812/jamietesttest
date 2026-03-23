@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Interview at Booking.com — Senior Product Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #2d3748;
+    --paper: #f5f7fb;
+    --warm: #dce4ec;
+    --accent: #003580;
+    --accent-deep: #00224f;
+    --accent-light: #dce8f5;
+    --blue-light: #009fe3;
+    --blue-bright: #38bdf8;
+    --yellow: #feba02;
+    --yellow-light: #fff3cd;
+    --green: #22c55e;
+    --muted: #64748b;
+    --white: #ffffff;
+    --panel-bg: #edf2f7;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 3px rgba(0,53,128,0.06);
+    --shadow-md: 0 4px 16px rgba(0,53,128,0.08);
+    --shadow-lg: 0 12px 40px rgba(0,53,128,0.12);
+    --shadow-xl: 0 20px 60px rgba(0,53,128,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---- PROGRESS BAR ---- */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-light), var(--yellow));
+    z-index: 1000;
+    transition: width 0.1s linear;
+    width: 0%;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--accent-deep) 0%, var(--accent) 50%, #004a99 100%);
+    color: var(--white);
+    padding: 5rem 2rem 4.5rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,159,227,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: heroGlow 8s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(254,186,2,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: heroGlow 10s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes heroGlow {
+    from { transform: scale(1) translate(0, 0); }
+    to { transform: scale(1.2) translate(20px, -20px); }
+  }
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .brand-wordmark {
+    font-weight: 900;
+    font-size: 1.35rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+    opacity: 0.9;
+  }
+  .brand-wordmark .dot { color: var(--yellow); }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+    line-height: 1.1;
+    max-width: 700px;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+  .chip:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+  .chip svg { width: 16px; height: 16px; opacity: 0.7; }
+
+  /* ---- JUMP NAV ---- */
+  .jump-nav {
+    max-width: 960px;
+    margin: -1.75rem auto 0;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 10;
+  }
+  .jump-nav-inner {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lg);
+  }
+  .jump-nav-inner .nav-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-right: 0.25rem;
+  }
+  .jump-nav-inner a {
+    text-decoration: none;
+    background: var(--panel-bg);
+    color: var(--ink-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    transition: all 0.25s;
+  }
+  .jump-nav-inner a:hover {
+    background: var(--accent);
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,53,128,0.25);
+  }
+  .jump-nav-inner a.active {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  /* ---- SECTIONS ---- */
+  section { max-width: 960px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-header { margin-bottom: 3rem; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--blue-light);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: var(--blue-light);
+    border-radius: 2px;
+  }
+  section h2 {
+    font-weight: 900;
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  section .section-intro {
+    color: var(--muted);
+    max-width: 560px;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* ---- REVEAL ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- TIMELINE ---- */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.25rem;
+    position: relative;
+    cursor: pointer;
+  }
+  .step-indicator { display: flex; flex-direction: column; align-items: center; }
+  .step-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    z-index: 2;
+    transition: all 0.3s;
+    box-shadow: 0 3px 12px rgba(0,53,128,0.2);
+  }
+  .step:hover .step-dot {
+    transform: scale(1.15);
+    background: var(--blue-light);
+    box-shadow: 0 4px 20px rgba(0,159,227,0.35);
+  }
+  .step-line {
+    width: 2px;
+    flex-grow: 1;
+    background: linear-gradient(to bottom, var(--warm), transparent);
+  }
+  .step-card {
+    background: var(--white);
+    border: 1px solid var(--warm);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .step:hover .step-card {
+    box-shadow: var(--shadow-lg);
+    transform: translateX(4px);
+    border-color: transparent;
+  }
+  .step:hover .step-card::before { opacity: 1; }
+  .step-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .step-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+  .step-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--panel-bg);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .step-toggle svg {
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+    transition: transform 0.3s;
+  }
+  .step.expanded .step-toggle { background: var(--accent-light); }
+  .step.expanded .step-toggle svg { transform: rotate(180deg); color: var(--accent); }
+  .step-tags { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .step-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    background: var(--panel-bg);
+    color: var(--muted);
+  }
+  .step-tag.duration { background: var(--accent-light); color: var(--accent); }
+  .step-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+    opacity: 0;
+  }
+  .step.expanded .step-body { max-height: 300px; opacity: 1; }
+  .step-body p { font-size: 0.92rem; color: var(--ink-light); line-height: 1.7; padding-top: 0.5rem; }
+
+  /* ---- PANEL GRID ---- */
+  .panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 1.5rem;
+  }
+  .panel-card { perspective: 800px; height: 320px; cursor: pointer; }
+  .panel-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+  }
+  .panel-card.flipped .panel-card-inner { transform: rotateY(180deg); }
+  .panel-front, .panel-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    overflow: hidden;
+  }
+  .panel-front {
+    background: var(--white);
+    border: 1px solid var(--warm);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s;
+  }
+  .panel-card:hover .panel-front { box-shadow: var(--shadow-lg); }
+  .panel-back {
+    background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+    color: var(--white);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .panel-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--blue-light));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+  }
+  .panel-front h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .panel-front .panel-role {
+    font-size: 0.82rem;
+    color: var(--blue-light);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .panel-front p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; flex-grow: 1; }
+  .panel-front .interview-stage {
+    margin-top: auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-top: 1rem;
+    border-top: 1px solid var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .flip-hint { font-size: 0.7rem; font-weight: 600; color: var(--blue-light); text-transform: none; letter-spacing: 0; opacity: 0.7; }
+  .panel-back h4 { font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; opacity: 0.7; }
+  .panel-back .back-quote { font-size: 1.05rem; font-weight: 600; line-height: 1.6; margin-bottom: 1.5rem; font-style: italic; }
+  .panel-back .back-name { font-weight: 700; font-size: 0.9rem; }
+  .panel-back .back-role { font-size: 0.82rem; opacity: 0.7; }
+  .panel-back .back-cta { margin-top: auto; font-size: 0.75rem; opacity: 0.5; padding-top: 1rem; }
+
+  /* ---- ADVICE ACCORDION ---- */
+  .advice-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .advice-item {
+    background: var(--white);
+    border: 1px solid var(--warm);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .advice-item:hover { border-color: var(--accent-light); }
+  .advice-item.open { box-shadow: var(--shadow-md); border-color: var(--accent-light); }
+  .advice-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .advice-header:hover { background: var(--panel-bg); }
+  .advice-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .advice-item.open .advice-icon-wrap { background: var(--accent); }
+  .advice-item.open .advice-icon-wrap span { filter: grayscale(1) brightness(10); }
+  .advice-header h3 { font-size: 0.98rem; font-weight: 700; color: var(--ink); flex-grow: 1; }
+  .advice-chevron {
+    width: 20px;
+    height: 20px;
+    color: var(--muted);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .advice-item.open .advice-chevron { transform: rotate(180deg); color: var(--accent); }
+  .advice-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .advice-item.open .advice-body { max-height: 200px; }
+  .advice-body p { padding: 0 1.5rem 1.25rem 4.75rem; font-size: 0.92rem; color: var(--muted); line-height: 1.7; }
+
+  /* ---- CTA BANNER ---- */
+  .cta-banner { max-width: 960px; margin: 0 auto 5rem; padding: 0 2rem; }
+  .cta-inner {
+    background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-inner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,159,227,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cta-text { position: relative; z-index: 2; }
+  .cta-inner h3 { font-weight: 800; font-size: 1.5rem; margin-bottom: 0.4rem; color: var(--white); }
+  .cta-inner p { color: rgba(255,255,255,0.65); font-size: 0.95rem; }
+  .cta-inner a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--yellow);
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 16px rgba(254,186,2,0.3);
+  }
+  .cta-inner a:hover {
+    background: #ffcb33;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(254,186,2,0.4);
+  }
+  .cta-inner a svg { width: 16px; height: 16px; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-top: 1px solid var(--warm);
+  }
+  footer .footer-hearts { color: var(--blue-light); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    .hero { padding: 3.5rem 1.5rem 3rem; }
+    .hero h1 { font-size: 2rem; }
+    .jump-nav { margin-top: -1.25rem; padding: 0 1rem; }
+    .jump-nav-inner { padding: 0.75rem 1rem; gap: 0.4rem; }
+    .jump-nav-inner a { font-size: 0.78rem; padding: 0.45rem 0.9rem; }
+    section { padding: 3rem 1.5rem; }
+    .step { grid-template-columns: 44px 1fr; gap: 0.75rem; }
+    .step-dot { width: 34px; height: 34px; font-size: 0.8rem; }
+    .panel-grid { grid-template-columns: 1fr; }
+    .panel-card { height: 300px; }
+    .cta-inner { flex-direction: column; text-align: center; padding: 2rem; }
+    .advice-body p { padding-left: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="brand-wordmark">Booking<span class="dot">.</span>com</div>
+    <span class="hero-badge">Interview Pack</span>
+    <h1>Senior Product Designer</h1>
+    <p class="hero-subtitle">We're excited you're interviewing with us. This pack has everything you need to feel prepared, confident, and ready to show us who you are.</p>
+    <div class="hero-chips">
+      <div class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        London (Hybrid)
+      </div>
+      <div class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
+        Design Team
+      </div>
+      <div class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        ~2 weeks end to end
+      </div>
+      <div class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        3 interviewers, 4 stages
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="jump-nav">
+  <div class="jump-nav-inner">
+    <span class="nav-label">Jump to</span>
+    <a href="#process" data-section="process">Interview Process</a>
+    <a href="#panel" data-section="panel">Your Panel</a>
+    <a href="#advice" data-section="advice">Prep Advice</a>
+  </div>
+</div>
+
+<section id="process">
+  <div class="section-header reveal">
+    <div class="section-label">Interview Process</div>
+    <h2>What to expect</h2>
+    <p class="section-intro">Four stages, each with a clear purpose. No trick questions, no gotchas. We want to see the real you.</p>
+  </div>
+  <div class="timeline">
+    <div class="step reveal expanded" data-step="1">
+      <div class="step-indicator"><div class="step-dot">1</div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-card-header">
+          <h3>Intro Call</h3>
+          <button class="step-toggle" aria-label="Toggle details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        </div>
+        <div class="step-tags">
+          <span class="step-tag duration">30 mins</span>
+          <span class="step-tag">Video call</span>
+          <span class="step-tag">With Priya</span>
+        </div>
+        <div class="step-body"><p>A relaxed chat with our Talent Lead, Priya. We'll walk through the role, answer your questions, and get a sense of what you're looking for. Think of it as a two-way conversation, not an interrogation.</p></div>
+      </div>
+    </div>
+    <div class="step reveal" data-step="2">
+      <div class="step-indicator"><div class="step-dot">2</div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-card-header">
+          <h3>Portfolio Review</h3>
+          <button class="step-toggle" aria-label="Toggle details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        </div>
+        <div class="step-tags">
+          <span class="step-tag duration">45 mins</span>
+          <span class="step-tag">Video call</span>
+          <span class="step-tag">With Tom</span>
+        </div>
+        <div class="step-body"><p>Walk us through 2-3 projects you're proud of. We care about your thinking and process far more than pixel-perfect outcomes. Tell us about the constraints, the trade-offs, and what you'd do differently now.</p></div>
+      </div>
+    </div>
+    <div class="step reveal" data-step="3">
+      <div class="step-indicator"><div class="step-dot">3</div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-card-header">
+          <h3>Design Task</h3>
+          <button class="step-toggle" aria-label="Toggle details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        </div>
+        <div class="step-tags">
+          <span class="step-tag duration">~3 hours</span>
+          <span class="step-tag">Take-home</span>
+          <span class="step-tag">5 day window</span>
+        </div>
+        <div class="step-body"><p>A real-world brief based on a problem we've actually faced. No trick tasks. You'll have 5 days to complete it, and we'll discuss your approach in the final stage. We value clarity of thought over volume of output.</p></div>
+      </div>
+    </div>
+    <div class="step reveal" data-step="4">
+      <div class="step-indicator"><div class="step-dot">4</div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-card-header">
+          <h3>Final Conversation</h3>
+          <button class="step-toggle" aria-label="Toggle details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        </div>
+        <div class="step-tags">
+          <span class="step-tag duration">60 mins</span>
+          <span class="step-tag">In-person or video</span>
+          <span class="step-tag">With Tom & Sara</span>
+        </div>
+        <div class="step-body"><p>You'll present your design task and meet the wider team. We'll talk about how you collaborate, handle feedback, and approach ambiguity. There's time at the end to ask us anything — and we mean anything.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="section-header reveal">
+    <div class="section-label">Your Interview Panel</div>
+    <h2>Who you'll meet</h2>
+    <p class="section-intro">Real people, not job titles. Click a card to see what they're looking for.</p>
+  </div>
+  <div class="panel-grid">
+    <div class="panel-card reveal" onclick="this.classList.toggle('flipped')">
+      <div class="panel-card-inner">
+        <div class="panel-front">
+          <div class="panel-avatar">PM</div>
+          <h3>Priya Mehta</h3>
+          <div class="panel-role">Talent Lead</div>
+          <p>Priya runs all things hiring at Booking.com. She's genuinely curious about what motivates people and is great at putting candidates at ease.</p>
+          <div class="interview-stage"><span>Stage 1 · Intro Call</span><span class="flip-hint">Click to flip →</span></div>
+        </div>
+        <div class="panel-back">
+          <h4>What I'm looking for</h4>
+          <p class="back-quote">"I want to understand what genuinely excites you about this role. Not a rehearsed pitch — just an honest conversation about where you are and where you want to be."</p>
+          <div class="back-name">Priya Mehta</div>
+          <div class="back-role">Talent Lead</div>
+          <div class="back-cta">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-card reveal" onclick="this.classList.toggle('flipped')">
+      <div class="panel-card-inner">
+        <div class="panel-front">
+          <div class="panel-avatar">TW</div>
+          <h3>Tom Walsh</h3>
+          <div class="panel-role">Head of Design</div>
+          <p>Tom leads the design team and will be your direct manager. He values strong opinions loosely held and cares deeply about craft.</p>
+          <div class="interview-stage"><span>Stages 2 &amp; 4</span><span class="flip-hint">Click to flip →</span></div>
+        </div>
+        <div class="panel-back">
+          <h4>What I'm looking for</h4>
+          <p class="back-quote">"Show me the messy middle. I don't need a polished case study — I want to see how you think through complexity, navigate feedback, and make decisions under constraints."</p>
+          <div class="back-name">Tom Walsh</div>
+          <div class="back-role">Head of Design</div>
+          <div class="back-cta">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-card reveal" onclick="this.classList.toggle('flipped')">
+      <div class="panel-card-inner">
+        <div class="panel-front">
+          <div class="panel-avatar">SL</div>
+          <h3>Sara Liu</h3>
+          <div class="panel-role">Senior Product Manager</div>
+          <p>Sara works closest with the design team day to day. She's looking for someone who can balance user needs with business constraints.</p>
+          <div class="interview-stage"><span>Stage 4 · Final</span><span class="flip-hint">Click to flip →</span></div>
+        </div>
+        <div class="panel-back">
+          <h4>What I'm looking for</h4>
+          <p class="back-quote">"Can you articulate trade-offs clearly? I want to work with someone who pushes back thoughtfully, not someone who just executes a brief. Partnership is everything."</p>
+          <div class="back-name">Sara Liu</div>
+          <div class="back-role">Senior Product Manager</div>
+          <div class="back-cta">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="advice">
+  <div class="section-header reveal">
+    <div class="section-label">Prep Advice</div>
+    <h2>How to set yourself up well</h2>
+    <p class="section-intro">We're not trying to catch you out. These tips are genuinely how you'll make the best impression.</p>
+  </div>
+  <div class="advice-list">
+    <div class="advice-item reveal open">
+      <div class="advice-header" onclick="toggleAdvice(this)">
+        <div class="advice-icon-wrap"><span>🧠</span></div>
+        <h3>Know your "why"</h3>
+        <svg class="advice-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="advice-body"><p>Be ready to articulate why this role, why Booking.com, and why now. Generic answers stand out for the wrong reasons. Do your homework on what we're building and where the product is heading.</p></div>
+    </div>
+    <div class="advice-item reveal">
+      <div class="advice-header" onclick="toggleAdvice(this)">
+        <div class="advice-icon-wrap"><span>💬</span></div>
+        <h3>Talk about trade-offs</h3>
+        <svg class="advice-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="advice-body"><p>The best answers aren't "we did X and it was great." Tell us what you sacrificed, what you'd change, and how you navigated competing priorities.</p></div>
+    </div>
+    <div class="advice-item reveal">
+      <div class="advice-header" onclick="toggleAdvice(this)">
+        <div class="advice-icon-wrap"><span>🔍</span></div>
+        <h3>Process over polish</h3>
+        <svg class="advice-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="advice-body"><p>We'd rather see messy thinking that's honest than a rehearsed presentation. Show us how you actually work, not just the highlight reel.</p></div>
+    </div>
+    <div class="advice-item reveal">
+      <div class="advice-header" onclick="toggleAdvice(this)">
+        <div class="advice-icon-wrap"><span>❓</span></div>
+        <h3>Ask us hard questions</h3>
+        <svg class="advice-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="advice-body"><p>The best candidates interview us right back. Ask about our challenges, where we've got it wrong, what keeps us up at night. We'll be honest with you.</p></div>
+    </div>
+    <div class="advice-item reveal">
+      <div class="advice-header" onclick="toggleAdvice(this)">
+        <div class="advice-icon-wrap"><span>⏰</span></div>
+        <h3>Respect the time limits</h3>
+        <svg class="advice-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="advice-body"><p>For the take-home task, 3 hours means 3 hours. We're testing your judgment about what matters most, not your willingness to pull an all-nighter.</p></div>
+    </div>
+    <div class="advice-item reveal">
+      <div class="advice-header" onclick="toggleAdvice(this)">
+        <div class="advice-icon-wrap"><span>🤝</span></div>
+        <h3>Be yourself</h3>
+        <svg class="advice-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="advice-body"><p>Sounds cliché, but we mean it. We're hiring a person, not a CV. If you're funny, be funny. If you're quiet, that's fine too. Authenticity always wins.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner reveal">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h3>Questions before your interview?</h3>
+      <p>Drop Priya a message — no question is too small.</p>
+    </div>
+    <a href="mailto:priya@booking.com">
+      Get in touch
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<footer>
+  Built with <span class="footer-hearts">&#9829;</span> by the Booking.com talent team · Good luck, we're rooting for you &#9996;&#65039;
+</footer>
+
+<script>
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const s = document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progressBar').style.width = (s / h * 100) + '%';
+  });
+
+  // Scroll reveal with stagger
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        ro.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // Active nav tracking
+  const navLinks = document.querySelectorAll('.jump-nav-inner a');
+  const so = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.jump-nav-inner a[data-section="${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('section[id]').forEach(s => so.observe(s));
+
+  // Timeline expand/collapse
+  document.querySelectorAll('.step').forEach(step => {
+    const card = step.querySelector('.step-card');
+    if (card) card.addEventListener('click', () => step.classList.toggle('expanded'));
+  });
+
+  // Advice accordion
+  function toggleAdvice(header) {
+    const item = header.closest('.advice-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.advice-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
